@@ -387,3 +387,281 @@ footer span:first-child { color: #ad7e63; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Hunter system / dungeon HUD visual layer */
+:root {
+  --bg: #070a16;
+  --panel: #10152a;
+  --panel2: #151b33;
+  --text: #edf0ff;
+  --muted: #929bb8;
+  --gold: #72e6ff;
+  --mint: #65dfcd;
+  --line: #242c4b;
+  --plum: #10152a;
+  --coral: #b681ff;
+  --lavender: #a796ff;
+  --cyan: #67e4ff;
+  --violet: #9e7bff;
+  --magenta: #e678ff;
+  --shadow-soft: 0 18px 50px #0005;
+}
+html { background: var(--bg); }
+body {
+  position: relative;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 12% 3%, #34235c7a 0, transparent 34%),
+    radial-gradient(ellipse at 90% 12%, #09385b55 0, transparent 27%),
+    radial-gradient(ellipse at 60% 70%, #17133c40 0, transparent 40%),
+    #070a16;
+}
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .23;
+  background-image: linear-gradient(#9eaff10b 1px, transparent 1px), linear-gradient(90deg, #9eaff10b 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 86%);
+}
+.topbar {
+  border-color: #aab5e41c;
+  background: #090c1bd9;
+  box-shadow: 0 1px #ffffff08;
+}
+.brand { color: #f2f4ff; letter-spacing: .04em; }
+.sigil {
+  color: #07111b;
+  background: linear-gradient(145deg, #89f0ff, #8f87ff 75%);
+  box-shadow: 0 0 18px #6be7ff55, inset 0 1px #ffffffb8;
+}
+.topbar nav a, .quiet { color: #aab2cd; }
+.topbar nav a:hover, .quiet:hover { color: var(--cyan); }
+.nav-arrow { color: var(--cyan); }
+main { position: relative; z-index: 1; }
+.eyebrow { color: #83def3; }
+.eyebrow-spark { color: #be87ff; text-shadow: 0 0 12px #b77affaa; }
+.intro h1, .welcome h1 { color: #f2f2ff; }
+.intro h1 em, .welcome h1 span {
+  color: #95a1ff;
+  background: linear-gradient(100deg, #67e6ff 0%, #8d9cff 50%, #dd8aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.intro > p, .welcome > div:first-child > p:not(.stats) { color: #a2aac2; }
+.hero-art {
+  overflow: hidden;
+  border: 1px solid #76dfff3d;
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 56% 40%, #563d9c75 0, transparent 33%),
+    radial-gradient(ellipse at 62% 52%, #073f676e 0, transparent 55%),
+    linear-gradient(135deg, #10152b, #11152b 50%, #0b1b30);
+  box-shadow: 0 0 0 1px #ffffff05, 0 20px 55px #0007, inset 0 0 45px #6051a218;
+}
+.hero-art::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .16;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, #d4e9ff17 4px);
+}
+.art-orbit { border-color: #91baff35; }
+.art-orbit::before, .art-orbit::after { border-color: #8c9cff38; }
+.art-sun {
+  background: radial-gradient(circle at 34% 30%, #d3f8ff 0, #8f8aff 20%, #633eae 55%, #181c49 76%);
+  box-shadow: 0 0 25px #8f80ff99, 0 0 85px #4d8bff66, inset -18px -15px 25px #090c287a;
+}
+.art-planet {
+  border-color: #b0f6ff9e;
+  color: #e8fdff;
+  background: linear-gradient(145deg, #4bd9eb, #5367cb 72%);
+  box-shadow: 0 0 25px #55d9ff99, 0 10px 28px #090e2c88;
+}
+.art-star { color: #a8f3ff; text-shadow: 0 0 16px #6fdcff; }
+.star-two { color: #dfa3ff; text-shadow: 0 0 15px #cd72ff; }
+.art-card {
+  border: 1px solid #a3b9ff42;
+  border-radius: 11px;
+  color: #e2e9ff;
+  background: #11172ae8;
+  box-shadow: 0 12px 27px #0006, 0 0 20px #75a7ff13;
+}
+.art-card small { color: #87a8cc; }
+.art-card strong { color: #f1f5ff; }
+.art-card-icon, .xp-gem { color: #081321; background: linear-gradient(145deg, #62eaff, #8292ff); }
+.xp-gem { background: linear-gradient(145deg, #ffca76, #f58cee); }
+.xp-spark { color: #df94ff; }
+.art-caption { color: #aab8d0; }
+.caption-dot { background: #5ef0d0; box-shadow: 0 0 0 4px #5ef0d026, 0 0 12px #5ef0d0; }
+.hero-footnote { color: #9da7c2; }
+.footnote-icon { color: var(--cyan); background: #172843; box-shadow: inset 0 0 0 1px #71eaff29; }
+.auth-layout > .panel, #onboarding.panel, #settings.panel {
+  border: 1px solid #8899d632;
+  border-radius: 18px;
+  color: var(--text);
+  background: linear-gradient(150deg, #11172b, #0e1325 76%);
+  box-shadow: 0 26px 80px #0008, inset 0 1px #ffffff09, 0 0 35px #6374ff0d;
+}
+.form-kicker { color: #9c91ff; }
+.auth-form-heading h2, .panel h2 { color: #f0f2ff; }
+.auth-form-heading p, .hint { color: #9ca6c0; }
+.tabs { border-color: #29304c; }
+.tab { color: #909ab6; }
+.tab.selected { color: #eef5ff; border-color: var(--cyan); text-shadow: 0 0 15px #66e9ff4d; }
+label { color: #c3cce4; }
+input {
+  border-color: #2c3557;
+  border-radius: 9px;
+  color: #f1f5ff;
+  background: #0a0f20;
+  box-shadow: inset 0 1px #ffffff05;
+}
+input::placeholder { color: #707b9b; }
+input:focus { border-color: #68dcff; background: #0c1428; box-shadow: 0 0 0 3px #5ddcff20, 0 0 18px #5ddcff10; }
+.primary {
+  border: 1px solid #9eeeff5c;
+  border-radius: 9px;
+  color: #07121d;
+  background: linear-gradient(100deg, #75ebfa, #8f9fff 57%, #c28cff);
+  box-shadow: 0 0 20px #6fbcff30, inset 0 1px #ffffffa6;
+  text-shadow: 0 1px #ffffff72;
+}
+.primary:hover { box-shadow: 0 0 28px #7bdcff6b, inset 0 1px #ffffffa6; }
+.link { color: #9aa7d0; }
+.link:hover { color: var(--cyan); }
+.form-trust { border-color: #29304c; color: #909bb5; }
+.form-trust span { color: var(--cyan); }
+.welcome h1 { color: #f0f3ff; }
+.stats span {
+  border-color: #313959;
+  color: #b4bdd6;
+  background: #11172a;
+  box-shadow: inset 0 1px #ffffff06;
+}
+.stats b { color: #9cefff; }
+.level-card {
+  border: 1px solid #71dffc54;
+  color: #eef5ff;
+  background: linear-gradient(125deg, #101a35, #262653 56%, #242043);
+  box-shadow: 0 16px 36px #0006, 0 0 30px #527dff20, inset 0 1px #ffffff15;
+}
+.level-card::after { color: #aabfff18; text-shadow: 0 0 24px #81dfff35; }
+.level-card small { color: #6ce7ff; }
+.level-card strong { color: #f2f6ff; }
+.level-card > span:last-of-type { color: #b7c8f2; }
+.level-icon { color: #8deeff; text-shadow: 0 0 13px #59deff; }
+.bar { background: #34395b; box-shadow: inset 0 1px 2px #0007; }
+.bar i { background: linear-gradient(90deg, #59e4ff, #8b96ff 60%, #d276ff); box-shadow: 0 0 13px #66dcff94; }
+.section-title { border-color: #28304d; }
+.section-title h2 { color: #eef0ff; }
+.today { border-color: #34405f; color: #91dcef; background: #11192d; }
+.quest-group {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #2a3456;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #11172b, #0c1121 82%);
+  box-shadow: 0 16px 45px #0005, inset 0 1px #ffffff08;
+}
+.quest-group::before {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  left: 16px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, #71e5ff80, #a77bff85, transparent);
+}
+.quest-group h3 { color: #e0e8ff; }
+.quest-group:nth-child(1) h3::before { color: #ffd16b; background: #392d3b; box-shadow: inset 0 0 0 1px #ffc86b25; }
+.quest-group:nth-child(2) h3::before { color: #69e9ff; background: #142d42; box-shadow: inset 0 0 0 1px #6feaff25; }
+.quest-group:nth-child(3) h3::before { color: #d9a0ff; background: #29213e; box-shadow: inset 0 0 0 1px #d697ff25; }
+.quest-group .count { color: #8794b5; }
+.quest {
+  border: 1px solid #283250;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #141b31, #101629);
+  box-shadow: inset 0 1px #ffffff06;
+}
+.quest:hover {
+  border-color: #536994;
+  background: linear-gradient(145deg, #17213a, #111a30);
+  box-shadow: 0 10px 25px #0005, 0 0 20px #5dafff12;
+}
+.quest h4 { color: #eff3ff; }
+.quest p { color: #9ca7c1; }
+.due { color: #8491ad; }
+.meta { color: #91eaff; }
+.meta span:first-child { color: #9aa7c4; }
+.progress-track { background: #242d49; }
+.progress-track i { background: linear-gradient(90deg, #61e6f4, #7f9fff 60%, #bb77f5); box-shadow: 0 0 11px #64dafa55; }
+.milestones li { border-color: #27304b; }
+.milestones label { color: #b6c0d8; }
+.milestones input { accent-color: #77eaff; }
+.milestones input[type="checkbox"] {
+  display: grid;
+  flex: 0 0 17px;
+  place-content: center;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1px solid #526181;
+  border-radius: 4px;
+  appearance: none;
+  background: #0b1122;
+  cursor: pointer;
+}
+.milestones input[type="checkbox"]:checked { border-color: #67e6ff; background: #142c43; box-shadow: 0 0 10px #67e6ff36; }
+.milestones input[type="checkbox"]:checked::before { content: "✓"; color: #8df2ff; font-size: 12px; font-weight: 800; line-height: 1; }
+.milestones input[type="checkbox"]:disabled { cursor: default; opacity: .7; }
+.milestones input:checked + span { color: #818ca9; }
+.progress-label { color: #9faac6; }
+.progress-label input[type="range"] { background: #27314e; }
+.progress-label input[type="range"]::-webkit-slider-thumb { background: linear-gradient(135deg, #74efff, #ad82ff); box-shadow: 0 0 12px #69deff9c; }
+.progress-label input[type="range"]::-moz-range-thumb { background: linear-gradient(135deg, #74efff, #ad82ff); box-shadow: 0 0 12px #69deff9c; }
+.quest-actions button { border-color: #394464; color: #bdc9e2; background: #1b2340; }
+.quest-actions button:first-child { border-color: #3c817f; color: #8affdf; background: #11302f; box-shadow: 0 0 15px #58e8d012; }
+.quest-actions button:hover:not(:disabled) { border-color: #78e7ff; box-shadow: 0 0 14px #5cceff28; }
+.quest-actions button:disabled { color: #67718f; background: #171d32; }
+.boss-tag { border: 1px solid #d47bff54; color: #f1d6ff; background: #4b2864; box-shadow: 0 0 15px #c668ff21; }
+.is-complete { border-color: #36746d; background: #112522; }
+.done-label { color: #75f0c9; }
+.stat-card, .history-item, .achievement-item {
+  border-color: #2b3454;
+  border-radius: 11px;
+  color: #e8edff;
+  background: linear-gradient(145deg, #12182d, #0e1427);
+  box-shadow: 0 12px 30px #0004, inset 0 1px #ffffff08;
+}
+.stat-card small, .history-item small, .achievement-item small { color: #95a0bd; }
+.stat-card strong, .history-item strong, .achievement-item strong { color: #edf3ff; }
+.achievement-item:before { color: #73eaff; text-shadow: 0 0 10px #67e4ff; }
+.interest-option span { border-color: #303a5d; color: #b8c2dc; background: #10172b; }
+.interest-option input:checked + span { border-color: #70dff5; color: #a0f3ff; background: #123047; box-shadow: 0 0 14px #55cfff1a; }
+.danger { border: 1px solid #a94c71; color: #ffe8f4; background: linear-gradient(100deg, #722d56, #8f3456); }
+.dialog-card { border-color: #3a4567; color: #edf0ff; background: #10162a; }
+.dialog-card::backdrop { background: #030510d9; }
+.dialog-close { color: #a6b0c9; }
+.toast { border-color: #347e7b; color: #c3fff0; background: #102d30; box-shadow: 0 0 24px #42dccb20; }
+.toast[data-kind="error"] { border-color: #9c4366; color: #ffe2ef; background: #3b172e; }
+.message { color: #ff9eb7; }
+.message[data-kind="success"] { color: #78f2c8; }
+footer { border-color: #252d47; color: #7e8aa8; }
+footer span:first-child { color: #72dff4; }
+:focus-visible { outline-color: #70eaff; box-shadow: 0 0 0 4px #68ddff22; }
+@media (max-width: 760px) {
+  .hero-art { border-radius: 14px; }
+  .welcome { align-items: stretch; }
+  .quest-group { border-radius: 11px; }
+}
+@media (max-width: 460px) {
+  .topbar nav a, .quiet { color: #aab6d3; }
+  .today { color: #91dcef; }
+}
